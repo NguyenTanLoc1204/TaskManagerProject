@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serverless Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Task Manager</h1>
+        
+        <form id="taskForm">
+            <input type="text" id="title" placeholder="Tên công việc (Bắt buộc)" required>
+            <input type="text" id="description" placeholder="Mô tả">
+            <select id="priority">
+                <option value="Low">Low Priority</option>
+                <option value="High">High Priority</option>
+            </select>
+            <input type="date" id="dueDate">
+            <button type="submit">Thêm Task</button>
+        </form>
+
+        <div class="filter-section">
+            <label>Lọc độ ưu tiên:</label>
+            <select id="filterPriority" onchange="fetchTasks()">
+                <option value="All">Tất cả</option>
+                <option value="High">High</option>
+                <option value="Low">Low</option>
+            </select>
+            
+            <label style="margin-left: 10px;">Lọc ngày hạn:</label>
+            <input type="date" id="filterDate" onchange="fetchTasks()">
+        </div>
+
+        <div id="taskList"></div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
