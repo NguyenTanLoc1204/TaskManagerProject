@@ -1,163 +1,298 @@
+/* ================= RESET ================= */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+/* ================= GLOBAL TRANSITION ================= */
 body {
-    font-family: 'Courier New', monospace;
-    background: radial-gradient(circle at top, #0f172a, #020617);
-    color: #00ff9c;
+    transition: background 0.4s ease, color 0.4s ease;
+}
+
+.container,
+.task-item,
+input,
+button {
+    transition: all 0.3s ease;
+}
+
+/* ================= TOGGLE (TOP RIGHT FIXED) ================= */
+#themeSwitchWrapper {
+    position: fixed !important;
+    top: 20px !important;
+    right: 20px !important;
+    z-index: 99999;
+    
+    /* đảm bảo không bị ảnh hưởng */
+    transform: none !important;
+    margin: 0 !important;
+}
+
+/* đảm bảo container không đè */
+.container {
+    position: relative;
+    z-index: 1;
+}
+
+/* iOS SWITCH */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 52px;
+    height: 28px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    inset: 0;
+    background: #ccc;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.slider:before {
+    content: "";
+    position: absolute;
+    height: 22px;
+    width: 22px;
+    left: 3px;
+    top: 3px;
+    background: white;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+input:checked + .slider {
+    background: #00ff9c;
+    box-shadow: 0 0 10px #00ff9c;
+}
+
+input:checked + .slider:before {
+    transform: translateX(24px);
+}
+
+
+/* ================= NORMAL MODE ================= */
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    /* Nền màu sáng tinh tế, hắt bóng gradient nhẹ ở trên */
+    background: #f4f7f6;
+    background-image: radial-gradient(circle at 50% -20%, #e8eeff, #f4f7f6 80%);
     padding: 40px;
+    color: #1e293b;
+    min-height: 100vh;
 }
 
 /* Container */
 .container {
-    max-width: 650px;
+    max-width: 680px;
     margin: auto;
-    background: rgba(0, 0, 0, 0.85);
-    border: 1px solid #00ff9c33;
-    border-radius: 12px;
-    padding: 25px;
+    background: #ffffff;
+    padding: 35px 40px;
+    border-radius: 24px;
+    /* Bóng đổ đa tầng tạo cảm giác app xịn */
     box-shadow: 
-        0 0 10px #00ff9c33,
-        0 0 25px #00ff9c22 inset;
+        0 20px 40px rgba(0, 0, 0, 0.04), 
+        0 1px 3px rgba(0, 0, 0, 0.05),
+        inset 0 0 0 1px rgba(255,255,255,0.5);
 }
 
 /* Title */
 h1 {
     text-align: center;
-    color: #00ff9c;
-    margin-bottom: 20px;
-    text-shadow: 0 0 8px #00ff9c;
-    letter-spacing: 2px;
+    font-weight: 800;
+    font-size: 32px;
+    margin-bottom: 30px;
+    /* Chữ Gradient bắt mắt */
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.5px;
 }
 
-/* Form */
+/* Form (Đưa vào một khối nhạt màu cho gọn) */
 form {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-bottom: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 35px;
+    background: #f8fafc;
+    padding: 24px;
+    border-radius: 16px;
+    border: 1px solid #f1f5f9;
 }
 
-/* Inputs */
+/* Cho Tên và Mô tả chiếm trọn 2 cột */
+#title, #description {
+    grid-column: span 2;
+}
+
 input, select {
-    background: #020617;
-    border: 1px solid #00ff9c44;
-    color: #00ff9c;
-    padding: 12px;
-    border-radius: 6px;
-    font-size: 14px;
-    transition: 0.2s;
-}
-
-input::placeholder {
-    color: #00ff9c66;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    font-size: 15px;
+    background: #ffffff;
+    color: #334155;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.02);
 }
 
 input:focus, select:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
     outline: none;
-    border-color: #00ff9c;
-    box-shadow: 0 0 10px #00ff9c55;
+    transform: translateY(-1px);
 }
 
-/* Button */
-button {
-    background: transparent;
-    border: 1px solid #00ff9c;
-    color: #00ff9c;
-    padding: 12px;
-    border-radius: 6px;
+/* Nút Submit Chính */
+form button[type="submit"] {
+    grid-column: span 2;
+    padding: 14px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
     cursor: pointer;
-    font-weight: bold;
-    letter-spacing: 1px;
-    transition: 0.2s;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-button:hover {
-    background: #00ff9c;
-    color: black;
-    box-shadow: 0 0 12px #00ff9c;
+form button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+    background: linear-gradient(135deg, #1d4ed8, #4338ca);
 }
 
-/* Filter */
+/* Filter Section */
 .filter-section {
-    margin-bottom: 20px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid #00ff9c22;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+    padding-bottom: 20px;
 }
 
 .filter-section label {
-    font-size: 13px;
-    color: #00ff9caa;
+    font-size: 14px;
+    font-weight: 500;
+    color: #64748b;
 }
 
-/* Task item */
+.filter-section select, .filter-section input {
+    padding: 8px 12px;
+    font-size: 14px;
+}
+
+/* Task Item (Dạng thẻ nổi) */
 .task-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 12px;
-    margin-bottom: 10px;
-    border-radius: 6px;
-    background: #020617;
-    border: 1px solid #00ff9c22;
-    transition: 0.2s;
-    position: relative;
+    padding: 18px 20px;
+    border-radius: 16px;
+    margin-bottom: 14px;
+    background: #ffffff;
+    border: 1px solid #f1f5f9;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .task-item:hover {
-    box-shadow: 0 0 10px #00ff9c44;
+    transform: translateY(-3px) scale(1.01);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.06);
+    border-color: #e2e8f0;
 }
 
-/* Priority */
-.task-item.high {
-    border-left: 3px solid #ff0055;
-    box-shadow: 0 0 6px #ff005544;
+/* Nội dung Text trong Task */
+.task-item div:first-child {
+    line-height: 1.5;
 }
 
-.task-item.low {
-    border-left: 3px solid #00ff9c;
+.task-item strong {
+    color: #0f172a;
+    font-size: 16px;
 }
 
-/* Completed */
+.task-item small {
+    color: #64748b;
+    display: block;
+    margin-top: 4px;
+    font-size: 13px;
+}
+
+/* Mốc màu Priority */
+.task-item.high { border-left: 5px solid #ef4444; }
+.task-item.low { border-left: 5px solid #10b981; }
+
+/* Trạng thái Completed */
 .task-item.completed {
     opacity: 0.5;
+    background: #f8fafc;
+}
+
+.task-item.completed strong {
     text-decoration: line-through;
+    color: #94a3b8;
 }
 
-/* Actions */
+/* Nút Action của Task (Phong cách Soft Button) */
+.task-actions {
+    display: flex;
+    gap: 8px;
+}
+
 .task-actions button {
-    padding: 5px 10px;
-    font-size: 12px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
 }
 
-/* Done */
 .btn-done {
-    border-color: #00bfff;
-    color: #00bfff;
+    background: #eff6ff;
+    color: #2563eb;
 }
 
 .btn-done:hover {
-    background: #00bfff;
-    color: black;
-    box-shadow: 0 0 10px #00bfff;
+    background: #dbeafe;
+    transform: scale(1.05);
 }
 
-/* Delete */
 .btn-del {
-    border-color: #ff0055;
-    color: #ff0055;
+    background: #fef2f2;
+    color: #dc2626;
 }
 
 .btn-del:hover {
-    background: #ff0055;
-    color: black;
-    box-shadow: 0 0 10px #ff0055;
+    background: #fee2e2;
+    transform: scale(1.05);
 }
 
-body::after {
+
+
+/* ================= CYBERPUNK MODE ================= */
+body.cyberpunk {
+    font-family: 'Courier New', monospace;
+    background: radial-gradient(circle at top, #0f172a, #020617);
+    color: #00ff9c;
+}
+
+/* Scanline */
+body.cyberpunk::after {
     content: "";
     position: fixed;
     inset: 0;
@@ -168,4 +303,104 @@ body::after {
         rgba(0,255,156,0.03) 3px
     );
     pointer-events: none;
+}
+
+/* Container */
+body.cyberpunk .container {
+    background: rgba(0, 0, 0, 0.85);
+    border: 1px solid #00ff9c33;
+    box-shadow: 0 0 15px #00ff9c33;
+}
+
+/* Title */
+body.cyberpunk h1 {
+    color: #00ff9c;
+    text-shadow: 0 0 8px #00ff9c;
+}
+
+/* Inputs */
+body.cyberpunk input,
+body.cyberpunk select {
+    background: #020617;
+    border: 1px solid #00ff9c44;
+    color: #00ff9c;
+}
+
+/* Button */
+body.cyberpunk button {
+    background: transparent;
+    border: 1px solid #00ff9c;
+    color: #00ff9c;
+}
+
+body.cyberpunk button:hover {
+    background: #00ff9c;
+    color: black;
+    box-shadow: 0 0 10px #00ff9c;
+}
+
+/* Task */
+body.cyberpunk .task-item {
+    background: #020617;
+    border: 1px solid #00ff9c22;
+}
+
+body.cyberpunk .task-item.high {
+    border-left: 3px solid #ff0055;
+}
+
+body.cyberpunk .task-item.low {
+    border-left: 3px solid #00ff9c;
+}
+
+/* Buttons */
+body.cyberpunk .btn-done {
+    border-color: #00bfff;
+    color: #00bfff;
+}
+
+body.cyberpunk .btn-del {
+    border-color: #ff0055;
+    color: #ff0055;
+}
+
+body.cyberpunk form {
+    background: transparent;
+    border: 1px solid #00ff9c33;
+    box-shadow: inset 0 0 15px rgba(0, 255, 156, 0.05);
+}
+
+/* Fix lỗi nền xám của Task đã hoàn thành */
+body.cyberpunk .task-item.completed {
+    background: rgba(0, 255, 156, 0.05);
+    border-color: #00ff9c22;
+    opacity: 0.4;
+}
+
+/* Đổi màu icon Lịch (Calendar) sang xanh neon cho ngầu */
+body.cyberpunk input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.8) sepia(1) saturate(10) hue-rotate(90deg);
+    cursor: pointer;
+    opacity: 0.8;
+}
+
+body.cyberpunk input[type="date"]::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+    filter: drop-shadow(0 0 5px #00ff9c);
+}
+
+/* ================= HACK FLASH ================= */
+body.hack-flash::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: #00ff9c;
+    opacity: 0.15;
+    z-index: 9998;
+    animation: flash 0.4s ease;
+}
+
+@keyframes flash {
+    0% { opacity: 0.6; }
+    100% { opacity: 0; }
 }
