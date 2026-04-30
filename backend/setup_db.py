@@ -2,7 +2,7 @@ import boto3
 
 def create_table():
     # Trỏ vào DynamoDB Local
-    dynamodb = boto3.client('dynamodb', endpoint_url='http://localhost:8000', 
+    dynamodb = boto3.client('dynamodb', endpoint_url='http://dynamodb:8000', 
                             region_name='ap-southeast-1', 
                             aws_access_key_id='DUMMY', aws_secret_access_key='DUMMY')
 

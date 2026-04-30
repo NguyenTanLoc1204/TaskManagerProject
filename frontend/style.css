@@ -284,14 +284,14 @@ form button[type="submit"]:hover {
 
 
 
-/* ================= CYBERPUNK MODE ================= */
+/* ================= CYBERPUNK MODE (FIXED PRO) ================= */
 body.cyberpunk {
     font-family: 'Courier New', monospace;
     background: radial-gradient(circle at top, #0f172a, #020617);
     color: #00ff9c;
 }
 
-/* Scanline */
+/* Scanline effect nhẹ hơn */
 body.cyberpunk::after {
     content: "";
     position: fixed;
@@ -299,38 +299,83 @@ body.cyberpunk::after {
     background: repeating-linear-gradient(
         to bottom,
         transparent,
-        transparent 2px,
-        rgba(0,255,156,0.03) 3px
+        transparent 3px,
+        rgba(0,255,156,0.02) 4px
     );
     pointer-events: none;
 }
 
 /* Container */
 body.cyberpunk .container {
-    background: rgba(0, 0, 0, 0.85);
-    border: 1px solid #00ff9c33;
-    box-shadow: 0 0 15px #00ff9c33;
+    background: rgba(0, 0, 0, 0.9);
+    border: 1px solid #00ff9c44;
+    box-shadow: 0 0 20px rgba(0,255,156,0.2);
+    backdrop-filter: blur(6px);
 }
 
 /* Title */
 body.cyberpunk h1 {
     color: #00ff9c;
-    text-shadow: 0 0 8px #00ff9c;
+    text-shadow: 0 0 10px #00ff9c;
+}
+
+/* ================= FORM ================= */
+body.cyberpunk form {
+    background: rgba(0,0,0,0.6);
+    border: 1px solid #00ff9c33;
+    padding: 12px;
+    border-radius: 6px;
 }
 
 /* Inputs */
 body.cyberpunk input,
 body.cyberpunk select {
     background: #020617;
-    border: 1px solid #00ff9c44;
+    border: 1px solid #00ff9c66;
     color: #00ff9c;
+    outline: none;
+    transition: 0.2s;
 }
 
-/* Button */
+body.cyberpunk input::placeholder {
+    color: #00ff9c66;
+}
+
+body.cyberpunk input:focus,
+body.cyberpunk select:focus {
+    border-color: #00ff9c;
+    box-shadow: 0 0 8px #00ff9c;
+}
+
+/* Date input */
+body.cyberpunk input[type="date"] {
+    color-scheme: dark;
+}
+
+body.cyberpunk input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.8) sepia(1) saturate(10) hue-rotate(90deg);
+    cursor: pointer;
+}
+
+/* ================= FILTER ================= */
+body.cyberpunk .filter-section {
+    border-bottom: 1px solid #00ff9c33;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+}
+
+body.cyberpunk .filter-section label {
+    color: #00ff9c;
+    font-weight: bold;
+    text-shadow: 0 0 4px #00ff9c88;
+}
+
+/* ================= BUTTON ================= */
 body.cyberpunk button {
     background: transparent;
     border: 1px solid #00ff9c;
     color: #00ff9c;
+    transition: 0.2s;
 }
 
 body.cyberpunk button:hover {
@@ -339,54 +384,77 @@ body.cyberpunk button:hover {
     box-shadow: 0 0 10px #00ff9c;
 }
 
-/* Task */
-body.cyberpunk .task-item {
-    background: #020617;
-    border: 1px solid #00ff9c22;
-}
-
-body.cyberpunk .task-item.high {
-    border-left: 3px solid #ff0055;
-}
-
-body.cyberpunk .task-item.low {
-    border-left: 3px solid #00ff9c;
-}
-
-/* Buttons */
+/* Done button */
 body.cyberpunk .btn-done {
     border-color: #00bfff;
     color: #00bfff;
 }
 
+body.cyberpunk .btn-done:hover {
+    background: #00bfff;
+    color: black;
+    box-shadow: 0 0 10px #00bfff;
+}
+
+/* Delete button */
 body.cyberpunk .btn-del {
     border-color: #ff0055;
     color: #ff0055;
 }
 
-body.cyberpunk form {
-    background: transparent;
+body.cyberpunk .btn-del:hover {
+    background: #ff0055;
+    color: black;
+    box-shadow: 0 0 10px #ff0055;
+}
+
+/* ================= TASK ================= */
+body.cyberpunk .task-item {
+    background: rgba(0, 0, 0, 0.85);
     border: 1px solid #00ff9c33;
-    box-shadow: inset 0 0 15px rgba(0, 255, 156, 0.05);
+    border-radius: 6px;
+    padding: 12px;
+    margin-bottom: 10px;
+    transition: 0.2s;
 }
 
-/* Fix lỗi nền xám của Task đã hoàn thành */
+body.cyberpunk .task-item:hover {
+    box-shadow: 0 0 12px #00ff9c55;
+}
+
+/* Text */
+body.cyberpunk .task-item strong {
+    font-size: 16px;
+    color: #00ff9c;
+}
+
+body.cyberpunk .task-item small {
+    color: #00ff9ccc;
+}
+
+/* Priority highlight */
+body.cyberpunk .task-item.high {
+    border-left: 4px solid #ff0055;
+}
+
+body.cyberpunk .task-item.low {
+    border-left: 4px solid #00ff9c;
+}
+
+/* Completed */
 body.cyberpunk .task-item.completed {
-    background: rgba(0, 255, 156, 0.05);
-    border-color: #00ff9c22;
-    opacity: 0.4;
+    opacity: 0.6;
+    text-decoration: line-through;
+    background: rgba(0,255,156,0.08);
 }
 
-/* Đổi màu icon Lịch (Calendar) sang xanh neon cho ngầu */
-body.cyberpunk input[type="date"]::-webkit-calendar-picker-indicator {
-    filter: invert(0.8) sepia(1) saturate(10) hue-rotate(90deg);
-    cursor: pointer;
-    opacity: 0.8;
+/* ================= SCROLLBAR ================= */
+body.cyberpunk::-webkit-scrollbar {
+    width: 6px;
 }
 
-body.cyberpunk input[type="date"]::-webkit-calendar-picker-indicator:hover {
-    opacity: 1;
-    filter: drop-shadow(0 0 5px #00ff9c);
+body.cyberpunk::-webkit-scrollbar-thumb {
+    background: #00ff9c55;
 }
 
 /* ================= HACK FLASH ================= */

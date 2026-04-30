@@ -4,7 +4,7 @@ import os
 import json
 
 # Trỏ env tới DynamoDB local
-os.environ['DYNAMODB_ENDPOINT'] = 'http://localhost:8000'
+os.environ['DYNAMODB_ENDPOINT'] = 'http://dynamodb:8000'
 import lambda_function
 
 app = Flask(__name__)
@@ -38,4 +38,4 @@ def delete_task(task_id):
     return jsonify(json.loads(response['body'])), response['statusCode']
 
 if __name__ == '__main__':
-    app.run(port=5000, debug=True)
+    app.run(host='0.0.0.0', port=5000, debug=True)
